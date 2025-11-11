@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>هااااام جدا وعاااااجل</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #fff8f0;
+      background-image: url('background.jpg');
+      background-size: contain;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .heart {
+      position: absolute;
+      top: -50px;
+      font-size: 14px;
+      color: rgba(255,77,109,0.95);
+      opacity: 0.75;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: fixed;
+      z-index: 1;
+      background: linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.55));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+      padding: 25px;
+      max-width: 420px;
+      bottom: 40px;
+      right: 40px;
+      text-align: right;
+      width: calc(100% - 100px);
+      border: 1px solid rgba(243,193,198,0.45);
+    }
+
+    h2, p { text-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+
+    .bg-control {
+      position: fixed;
+      z-index: 999;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, calc(100% - 60px));
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+      text-align: center;
+      font-size: 14px;
+      color: #333;
+      direction: rtl;
+    }
+
+    .bg-control input[type="file"] {
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .bg-control button {
+      margin-left: 8px;
+      background: #d6336c;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .bg-control .note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    h2 {
+      color: #d6336c;
+      margin: 0 0 18px 0;
+      font-size: 22px;
+    }
+
+    p {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.6;
+      margin: 0 0 12px 0;
+    }
+
+    .footer {
+      margin-top: 16px;
+      font-size: 18px;
+      color: #d6336c;
+      font-weight: bold;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    window.addEventListener('load', function() {
+      document.body.style.zoom = "80%";
+    });
+
+    window.addEventListener('DOMContentLoaded', function() {
+      const heartsCount = 40;
+      for (let i = 0; i < heartsCount; i++) {
+        let heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = (12 + Math.random() * 12) + 'px';
+        heart.style.opacity = 0.7 + Math.random() * 0.15;
+        heart.style.animationDuration = (4 + Math.random() * 6) + 's';
+        heart.style.animationTimingFunction = 'linear';
+        heart.style.filter = 'drop-shadow(0 1px 1px rgba(0,0,0,0.12))';
+        heart.innerHTML = '❤️';
+        document.body.appendChild(heart);
+      }
+    });
+  </script>
+
+  <div class="bg-control">
+    <label for="bgInput">اختاري صورة للخلفية من جهازك:</label>
+    <input id="bgInput" type="file" accept="image/*">
+    <button id="clearBg" type="button">إزالة الخلفية</button>
+    <div class="note">ملاحظة: للخلفية الدائمة ضع ملفًا باسم <code>background.jpg</code> في نفس المجلد.</div>
+  </div>
+
+  <div class="card">
+    <h2>💖 إلى أغلى ما في حياتي 💖</h2>
+    <p>
+      أنا عارف إني مش دايمًا سهل، وطباعي ساعات بتكون صعبة، والغربة زادت الحمل علينا...<br>
+      بس وسط كل ده كنتِ أنتِ الثبات، السند، والراحة اللي برجع لها.<br><br>
+      شكرًا من قلبي على صبرك، على وقفتك جنبي، على إنك اخترتِ تكملي معايا رغم كل شيء.<br>
+      كل لحظة كنتِ فيها قوية عشاني، كل مرة ضحيتِ عشان أكون بخير، محفورة جوايا.<br><br>
+      أنا مش بس ممتن، أنا محظوظ إنك زوجتي.<br>
+      بحبك أكتر مما الكلمات تقدر توصف، وإن شاء الله الأيام الجاية أعوضك عن كل لحظة تعبتي فيها عشاني.<br>
+      أنتِ نعمة، وأدعي ربنا يقدرني وأسعدك زي ما أسعدتيني.
+    </p>
+    <div class="footer">أحبك 💕</div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const bgInput = document.getElementById('bgInput');
+      const clearBtn = document.getElementById('clearBg');
+      if (bgInput) {
+        bgInput.addEventListener('change', function(e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function(ev) {
+            document.body.style.backgroundImage = `url('${ev.target.result}')`;
+            document.body.style.backgroundSize = 'contain';
+            document.body.style.backgroundPosition = 'center center';
+            document.body.style.backgroundRepeat = 'no-repeat';
+            document.body.style.backgroundAttachment = 'fixed';
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function() {
+          document.body.style.backgroundImage = '';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
